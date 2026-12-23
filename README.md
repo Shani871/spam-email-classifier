@@ -10,6 +10,10 @@ An evidence-led message checker for everyday people, students, job seekers, and 
 
 Technical tools live in **Advanced**: modern detection evaluation benchmark, model comparison, preprocessing inspection, batch CSV checks, reviewed feedback releases and rollback, and private inbox monitoring. **Settings** contains Google connections, optional app-password scanning, privacy, deletion, and sender rules.
 
+## On a phone
+
+`/m/` is a light page made for phones. After adding it to the home screen on Android, a person can press and hold a WhatsApp or SMS message, tap **Share** and pick **SpamGuard** to see the result. It also takes pasted text and screenshots. It works without JavaScript, follows the phone's language (English, Hindi or Hinglish) and stores nothing. Run it locally with `.venv/bin/python -m uvicorn mobile.app:app --port 8502`, then open http://localhost:8502/m/. Android shows it in the share menu only when it is served over HTTPS and installed. iPhones don't support web share targets, so there it is paste-only.
+
 ## Run locally
 
 ```sh

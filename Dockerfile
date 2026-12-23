@@ -31,6 +31,7 @@ COPY .streamlit/config.toml .streamlit/config.toml
 COPY app_pages app_pages
 COPY assets assets
 COPY src src
+COPY mobile mobile
 COPY migrations migrations
 COPY scripts scripts
 COPY data/detection_evaluation_set.json data/detection_evaluation_set.json

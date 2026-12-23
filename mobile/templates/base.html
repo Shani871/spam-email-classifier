@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ _("SpamGuard scam checker") }}{% endblock %}</title>
+<meta name="description" content="{{ _("Share a message to SpamGuard to see whether it looks like a scam.") }}">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="{{ prefix }}/manifest.webmanifest">
+<link rel="icon" href="{{ prefix }}/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ prefix }}/static/icon-192.png">
+<link rel="stylesheet" href="{{ prefix }}/static/style.css">
+<script src="{{ prefix }}/static/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="{{ prefix }}/?lang={{ lang }}"><img src="{{ prefix }}/static/icon.svg" alt="" width="28" height="28">SpamGuard</a>
+  <nav class="langs" aria-label="{{ _("Language") }}">
+    {% for code, name in langs.items() %}<a href="?lang={{ code }}"{% if code == lang %} aria-current="true"{% endif %} lang="{{ 'hi' if code == 'hi' else 'en' }}">{{ name }}</a>{% endfor %}
+  </nav>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>{{ _("Messages are checked on this server. Nothing is sent to an outside AI service, and nothing is saved.") }}</p>
+  <p><a href="{{ app_url }}">{{ _("Open the full app") }}</a></p>
+</footer>
+</body>
+</html>

@@ -360,6 +360,69 @@ UI: Dict[str, Dict[str, str]] = {
     "Remove": {"Hindi": "हटाएं", "Hinglish": "Hatayein"},
     "Save": {"Hindi": "सेव करें", "Hinglish": "Save karein"},
     "Enter an email address or domain.": {"Hindi": "कोई ईमेल पता या डोमेन डालें।", "Hinglish": "Koi email address ya domain daalein."},
+
+    # Phone page (mobile/)
+    "SpamGuard scam checker": {"Hindi": "SpamGuard स्कैम जांच", "Hinglish": "SpamGuard scam checker"},
+    "Share a message to SpamGuard to see whether it looks like a scam.": {
+        "Hindi": "कोई संदेश SpamGuard पर शेयर करें और देखें कि क्या वह स्कैम जैसा लगता है।",
+        "Hinglish": "Koi message SpamGuard par share karein aur dekhein ki kya woh scam jaisa lagta hai."},
+    "Language": {"Hindi": "भाषा", "Hinglish": "Bhasha"},
+    "Messages are checked on this server. Nothing is sent to an outside AI service, and nothing is saved.": {
+        "Hindi": "संदेशों की जांच इसी सर्वर पर होती है। कुछ भी किसी बाहरी AI सेवा को नहीं भेजा जाता, और कुछ भी सेव नहीं होता।",
+        "Hinglish": "Messages isi server par check hote hain. Kuch bhi bahar ki AI service ko nahi bheja jata, aur kuch bhi save nahi hota."},
+    "Open the full app": {"Hindi": "पूरा ऐप खोलें", "Hinglish": "Poora app kholein"},
+    "Is this message a scam?": {"Hindi": "क्या यह संदेश स्कैम है?", "Hinglish": "Kya yeh message scam hai?"},
+    "Paste a WhatsApp, SMS or email message, or choose a screenshot. SpamGuard shows the warning signs and what to do next.": {
+        "Hindi": "WhatsApp, SMS या ईमेल संदेश पेस्ट करें, या स्क्रीनशॉट चुनें। SpamGuard चेतावनी के संकेत और आगे क्या करना है, बताता है।",
+        "Hinglish": "WhatsApp, SMS ya email message paste karein, ya screenshot chunein. SpamGuard warning signs aur aage kya karna hai, batata hai."},
+    "Paste the whole message here, links included.": {
+        "Hindi": "पूरा संदेश यहां पेस्ट करें, लिंक समेत।", "Hinglish": "Poora message yahan paste karein, links samet."},
+    "Or choose a screenshot": {"Hindi": "या स्क्रीनशॉट चुनें", "Hinglish": "Ya screenshot chunein"},
+    "Check from WhatsApp in two taps": {"Hindi": "WhatsApp से दो टैप में जांचें", "Hinglish": "WhatsApp se do tap mein check karein"},
+    "Add SpamGuard to your home screen from your browser's menu.": {
+        "Hindi": "ब्राउज़र के मेनू से SpamGuard को अपनी होम स्क्रीन पर जोड़ें।",
+        "Hinglish": "Browser ke menu se SpamGuard ko apni home screen par jodein."},
+    "In WhatsApp or Messages, press and hold a message, tap Share, then choose SpamGuard.": {
+        "Hindi": "WhatsApp या Messages में किसी संदेश को दबाकर रखें, शेयर पर टैप करें, फिर SpamGuard चुनें।",
+        "Hinglish": "WhatsApp ya Messages mein kisi message ko dabakar rakhein, Share par tap karein, phir SpamGuard chunein."},
+    "Add to home screen": {"Hindi": "होम स्क्रीन पर जोड़ें", "Hinglish": "Home screen par jodein"},
+    "Sharing works on Android. On iPhone, copy the message and paste it here.": {
+        "Hindi": "शेयर करना Android पर काम करता है। iPhone पर संदेश कॉपी करके यहां पेस्ट करें।",
+        "Hinglish": "Share karna Android par kaam karta hai. iPhone par message copy karke yahan paste karein."},
+    "Paste a message or choose a screenshot to check.": {
+        "Hindi": "जांचने के लिए कोई संदेश पेस्ट करें या स्क्रीनशॉट चुनें।",
+        "Hinglish": "Check karne ke liye koi message paste karein ya screenshot chunein."},
+    "That file is too large. Choose an image smaller than 10 MB.": {
+        "Hindi": "यह फ़ाइल बहुत बड़ी है। 10 MB से छोटी इमेज चुनें।",
+        "Hinglish": "Yeh file bahut badi hai. 10 MB se chhoti image chunein."},
+    "Too many checks. Try again in {seconds} seconds.": {
+        "Hindi": "बहुत ज़्यादा जांचें हो गईं। {seconds} सेकंड बाद फिर कोशिश करें।",
+        "Hinglish": "Bahut zyada checks ho gaye. {seconds} second baad phir koshish karein."},
+    "Choose an image smaller than 10 MB.": {"Hindi": "10 MB से छोटी इमेज चुनें।", "Hinglish": "10 MB se chhoti image chunein."},
+    "Choose an image with fewer than 20 million pixels.": {
+        "Hindi": "2 करोड़ से कम पिक्सल वाली इमेज चुनें।", "Hinglish": "2 crore se kam pixels wali image chunein."},
+    "This file could not be read as a supported image.": {
+        "Hindi": "यह फ़ाइल किसी समर्थित इमेज के रूप में नहीं पढ़ी जा सकी।",
+        "Hinglish": "Yeh file supported image ke roop mein padhi nahi ja saki."},
+    "Warning signs found": {"Hindi": "मिले चेतावनी संकेत", "Hinglish": "Mile warning signs"},
+    "Links in the message": {"Hindi": "संदेश में लिंक", "Hinglish": "Message mein links"},
+    "SpamGuard did not open these. Only visit a site you typed in yourself.": {
+        "Hindi": "SpamGuard ने इन्हें नहीं खोला। केवल वही साइट खोलें जिसका पता आपने खुद टाइप किया हो।",
+        "Hinglish": "SpamGuard ne inhein nahi khola. Sirf wahi site kholein jiska address aapne khud type kiya ho."},
+    "SpamGuard checked a message: {verdict}.": {
+        "Hindi": "SpamGuard ने एक संदेश जांचा: {verdict}।", "Hinglish": "SpamGuard ne ek message check kiya: {verdict}."},
+    "Copied. Paste it into your chat.": {"Hindi": "कॉपी हो गया। इसे अपनी चैट में पेस्ट करें।", "Hinglish": "Copy ho gaya. Ise apni chat mein paste karein."},
+    "Warn your family": {"Hindi": "परिवार को सावधान करें", "Hinglish": "Family ko saavdhan karein"},
+    "Check another message": {"Hindi": "दूसरा संदेश जांचें", "Hinglish": "Doosra message check karein"},
+    "The text that was checked": {"Hindi": "जांचा गया टेक्स्ट", "Hinglish": "Check kiya gaya text"},
+    "Read from your screenshot. Check it matches the picture.": {
+        "Hindi": "आपके स्क्रीनशॉट से पढ़ा गया। देख लें कि यह तस्वीर से मेल खाता है।",
+        "Hinglish": "Aapke screenshot se padha gaya. Dekh lein ki yeh picture se match karta hai."},
+    "You are offline": {"Hindi": "आप ऑफ़लाइन हैं", "Hinglish": "Aap offline hain"},
+    "SpamGuard needs the internet to check a message. Until then, don't click links, pay or share codes.": {
+        "Hindi": "संदेश जांचने के लिए SpamGuard को इंटरनेट चाहिए। तब तक लिंक न खोलें, भुगतान न करें और कोड शेयर न करें।",
+        "Hinglish": "Message check karne ke liye SpamGuard ko internet chahiye. Tab tak links na kholein, payment na karein aur codes share na karein."},
+    "Try again": {"Hindi": "फिर कोशिश करें", "Hinglish": "Phir koshish karein"},
 }
 
 
