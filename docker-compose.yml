@@ -56,11 +56,46 @@ services:
         limits:
           memory: 2g
 
+  # The phone page at /m/ (Android share target). Same image; reads the active models
+  # from the app's volume, stores nothing, needs no database.
+  mobile:
+    image: spamguard-ai:latest
+    restart: unless-stopped
+    environment:
+      SPAMGUARD_ENV: production
+      SPAMGUARD_TRUST_PROXY: "1"
+      SPAMGUARD_PUBLIC_URL: https://${DOMAIN:?set DOMAIN in .env}
+    command: ["python", "-m", "uvicorn", "mobile.app:app", "--host", "0.0.0.0", "--port", "8502",
+              "--no-access-log", "--no-server-header", "--workers", "2"]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - spamguard_state:/var/lib/spamguard:ro
+    expose:
+      - "8502"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8502/m/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
   proxy:
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
       app:
+        condition: service_healthy
+      mobile:
         condition: service_healthy
     ports:
       - "80:80"

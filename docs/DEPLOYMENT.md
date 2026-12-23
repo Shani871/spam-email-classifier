@@ -6,6 +6,7 @@ This describes the single-server deployment shipped in this repository: the app 
 
 ```
 Internet ──443──> Caddy (TLS, security headers, 12 MB body limit)
+                    ├──> mobile:8502  /m/ phone page and Android share target (stores nothing)
                     └──> app:8501  Streamlit, non-root
                             ├──> db:5432  PostgreSQL 17 (volume postgres_data)
                             │      history, feedback, sender_rules, deleted_accounts
@@ -97,6 +98,8 @@ Without sign-in the app still works for pasted text, `.eml` files, screenshots a
 | Admin functions require a verified Google account on the admin list | `src/ui_shared.py`, `src/active_learning.py` |
 | Logs scrub tokens, passwords, email addresses and phone numbers; no message bodies | `src/monitoring.py` |
 
+The phone page (`mobile/`, served at `/m/`) has its own limits: 30 checks a minute and 10 screenshot readings a minute per client, kept per worker process. Its pages send a strict Content-Security-Policy and `Cache-Control: no-store`, and shared text arrives in the POST body, never in a URL.
+
 Rate limits are in memory: they reset on restart and assume the app is reachable only through Caddy (`SPAMGUARD_TRUST_PROXY=1`). Do not publish port 8501 directly.
 
 Not covered: there is no web application firewall, no malware scanning of attachments, and the IMAP host check resolves the name before connecting rather than pinning the address.
@@ -104,6 +107,7 @@ Not covered: there is no web application firewall, no malware scanning of attach
 ## Health and monitoring
 
 - Liveness: `GET /_stcore/health` returns `ok`. The image has a Docker `HEALTHCHECK`, and Caddy starts only after the app is healthy.
+- The phone page: `GET /m/health` returns `ok`; Compose checks it before starting Caddy.
 - Logs: `docker compose logs -f app` for the server; `/var/lib/spamguard/logs/security_audit.log` for audit events (JSON lines, 14-day retention).
 - There is no metrics endpoint or alerting. Point an external uptime monitor at the health URL.
 

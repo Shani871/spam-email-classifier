@@ -3,8 +3,8 @@ name: Tests
 on:
   push:
     branches: ["main"]
+  # Every pull request, including ones stacked on another feature branch.
   pull_request:
-    branches: ["main"]
 
 permissions:
   contents: read
@@ -77,6 +77,21 @@ jobs:
       - name: Model loads and classifies inside the image
         run: |
           docker exec spamguard python -c "from src.predict import predict_email; r = predict_email('Congratulations, you won a free prize. Claim now', 'svm'); print(r['label'], r['prob_spam']); assert r['assessable']"
+
+      - name: Phone page starts from the image and answers a shared message
+        run: |
+          docker run -d --name spamguard-mobile --volumes-from spamguard:ro -p 8502:8502 spamguard-ai:ci \
+            python -m uvicorn mobile.app:app --host 0.0.0.0 --port 8502 --no-access-log
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8502/m/health && break; sleep 2; done
+          docker logs spamguard-mobile
+          curl -fsS http://127.0.0.1:8502/m/manifest.webmanifest | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['share_target']['action']=='/m/share'"
+          curl -fsS -F 'text=Pay a registration fee of Rs 2000 to confirm your internship. Send your Aadhaar and bank details immediately.' \
+            http://127.0.0.1:8502/m/share | grep -q 'verdict--bad'
+
+      - name: Caddy accepts the proxy configuration
+        run: |
+          docker run --rm -e DOMAIN=example.test -e ACME_EMAIL=ci@example.test \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
 
       - name: Refuses to start with a weak cookie secret
         run: |

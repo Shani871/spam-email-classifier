@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ _(result.title) }} · SpamGuard{% endblock %}
+{% block main %}
+<section class="verdict verdict--{{ result.kind }}" aria-labelledby="verdict">
+  <h1 id="verdict">{{ _(result.title) }}</h1>
+  <p>{{ _(result.action) }}</p>
+  {% if result.score is not none %}<p class="score">{{ _("Risk indicator") }}: <b>{{ result.score|int }}/100</b></p>{% endif %}
+</section>
+<p class="summary">{{ result.summary }}</p>
+
+{% if result.signs %}
+<section aria-labelledby="signs">
+  <h2 id="signs">{{ _("Warning signs found") }}</h2>
+  <ul class="signs">
+    {% for sign in result.signs %}
+    <li>
+      <b>{{ sign.title }}</b>
+      {% if sign.quote[0] or sign.quote[1] %}<blockquote>{{ sign.quote[0] }}<mark>{{ sign.quote[1] }}</mark>{{ sign.quote[2] }}</blockquote>{% endif %}
+      {% if sign.advice %}<span>{{ sign.advice }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if lang != "en" %}<p class="small">{{ _("Quotes from the message and some technical details stay in their original language.") }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if result.links %}
+<section aria-labelledby="links">
+  <h2 id="links">{{ _("Links in the message") }}</h2>
+  <p class="small">{{ _("SpamGuard did not open these. Only visit a site you typed in yourself.") }}</p>
+  <ul class="links">{% for domain in result.links %}<li>{{ domain }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<div class="actions">
+  <button type="button" class="go" data-share
+          data-share-text="{{ _("SpamGuard checked a message: {verdict}.", verdict=_(result.title)) }}{% for sign in result.signs[:3] %} · {{ sign.title }}{% endfor %}"
+          data-share-done="{{ _("Copied. Paste it into your chat.") }}" hidden>{{ _("Warn your family") }}</button>
+  <a class="ghost" href="{{ prefix }}/?lang={{ lang }}">{{ _("Check another message") }}</a>
+</div>
+
+<section aria-labelledby="steps">
+  <h2 id="steps">{{ _("What has happened so far?") }}</h2>
+  {% for label, steps in result.steps %}
+  <details{% if loop.first %} open{% endif %}>
+    <summary>{{ _(label) }}</summary>
+    <ol>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </details>
+  {% endfor %}
+</section>
+
+<details class="checked">
+  <summary>{{ _("The text that was checked") }}</summary>
+  {% if read_from_image %}<p class="small">{{ _("Read from your screenshot. Check it matches the picture.") }}</p>{% endif %}
+  <pre>{{ message }}</pre>
+</details>
+<p class="small">{{ _("Higher means more warning signs were found. It is an indicator, not a guarantee.") }}</p>
+{% endblock %}
