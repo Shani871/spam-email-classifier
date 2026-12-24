@@ -65,8 +65,9 @@ def check_message(text, category="General message", sender="", company_domain=""
         evidence.append({"title": "Sender is on your blocked list", "excerpt": sender, "advice": "Verify the message independently before responding."})
         extra_score += 30
     is_job = category == "Job or internship" or bool(re.search(r"\b(job|internship|recruiter|recruitment|hired|vacancy)\b|नौकरी", text, re.I))
-    for title, pattern, weight, advice in JOB_RULES:
-        if not is_job and title not in {
+    from src.india_rules import INDIA_RULES, INDIA_RULE_TITLES
+    for title, pattern, weight, advice in JOB_RULES + INDIA_RULES:
+        if not is_job and title not in INDIA_RULE_TITLES and title not in {
             "Sensitive information requested",
             "Pay-to-withdraw task scheme",
             "Utility disconnection threat / fake electricity bill",
@@ -130,7 +131,7 @@ def check_message(text, category="General message", sender="", company_domain=""
         extra_score += 25
     limitations = ["Risk indicators do not establish authenticity. Absence of a warning does not prove safety.",
                    "Attachments are checked by metadata only; file contents are not scanned for malware.",
-                   "The spam model was evaluated on an English benchmark, not all modern scam types."]
+                   "The spam model was evaluated mostly on English benchmarks plus a small synthetic Indian set, not all modern scam types."]
     if not headers:
         limitations.append("Sender authentication cannot be checked from pasted text alone.")
     if re.search(r"[\u0900-\u097f]", text):

@@ -1,21 +1,22 @@
 {
-  "dataset_size": 124742,
-  "train_samples": 99793,
-  "test_samples": 24949,
-  "ham_count": 69470,
-  "spam_count": 55272,
+  "dataset_size": 125917,
+  "train_samples": 100733,
+  "test_samples": 25184,
+  "ham_count": 70049,
+  "spam_count": 55868,
   "source_counts": {
     "trec_07": 23085,
-    "trec_05": 22609,
+    "trec_05": 22601,
     "ceas_08": 20757,
-    "enron": 20697,
-    "trec_06": 15662,
-    "spamassasin": 5725,
+    "enron": 20730,
+    "trec_06": 15663,
+    "spamassasin": 5720,
     "sms": 5090,
-    "email": 3368,
-    "nigerian_fraud": 3235,
+    "email": 3348,
+    "nigerian_fraud": 3234,
     "ling": 2854,
     "nazario": 1520,
+    "indian": 1175,
     "modern_ham": 140
   },
   "training_config": {
@@ -44,248 +45,255 @@
   "models": {
     "naive_bayes": {
       "display_name": "Multinomial Naive Bayes",
-      "accuracy": 0.9495,
-      "precision_spam": 0.9926,
-      "recall_spam": 0.8927,
-      "f1_spam": 0.94,
+      "accuracy": 0.9439,
+      "precision_spam": 0.992,
+      "recall_spam": 0.8806,
+      "f1_spam": 0.933,
       "roc_auc": 0.9947,
       "confusion_matrix": {
-        "true_negative": 13821,
-        "false_positive": 74,
-        "false_negative": 1186,
-        "true_positive": 9868
+        "true_negative": 13931,
+        "false_positive": 79,
+        "false_negative": 1334,
+        "true_positive": 9840
       },
       "classification_report": {
         "ham": {
-          "precision": 0.92097021390018,
-          "recall": 0.9946743432889529,
-          "f1-score": 0.9564044010795101,
-          "support": 13895.0
+          "precision": 0.912610547002948,
+          "recall": 0.994361170592434,
+          "f1-score": 0.951733561058924,
+          "support": 14010.0
         },
         "spam": {
-          "precision": 0.9925568296117482,
-          "recall": 0.8927085218020626,
-          "f1-score": 0.9399885692512859,
-          "support": 11054.0
+          "precision": 0.9920354874483315,
+          "recall": 0.8806157150528011,
+          "f1-score": 0.9330109515004978,
+          "support": 11174.0
         },
-        "accuracy": 0.9494969738266062,
+        "accuracy": 0.9438929479034307,
         "macro avg": {
-          "precision": 0.956763521755964,
-          "recall": 0.9436914325455077,
-          "f1-score": 0.948196485165398,
-          "support": 24949.0
+          "precision": 0.9523230172256397,
+          "recall": 0.9374884428226176,
+          "f1-score": 0.942372256279711,
+          "support": 25184.0
         },
         "weighted avg": {
-          "precision": 0.9526876554840379,
-          "recall": 0.9494969738266062,
-          "f1-score": 0.9491311394245664,
-          "support": 24949.0
+          "precision": 0.9478509490255305,
+          "recall": 0.9438929479034307,
+          "f1-score": 0.943426443873177,
+          "support": 25184.0
         }
       },
       "top_features": {
         "spam_keywords": [
           {
-            "word": "replica classics",
-            "score": 7.2743
+            "word": "cialis",
+            "score": 7.3399
           },
           {
-            "word": "cialis",
-            "score": 7.129
+            "word": "replica classics",
+            "score": 7.2355
           },
           {
             "word": "canadianpharmacy",
-            "score": 7.0667
-          },
-          {
-            "word": "day target",
-            "score": 6.915
-          },
-          {
-            "word": "watches replica",
-            "score": 6.8109
+            "score": 7.0537
           },
           {
             "word": "next kin",
-            "score": 6.7456
+            "score": 7.0264
+          },
+          {
+            "word": "day target",
+            "score": 6.9096
+          },
+          {
+            "word": "watches replica",
+            "score": 6.7559
           },
           {
             "word": "replica watches",
-            "score": 6.6746
+            "score": 6.6436
           },
           {
             "word": "life glad",
-            "score": 6.581
+            "score": 6.6365
           },
           {
             "word": "think health",
-            "score": 6.5362
-          },
-          {
-            "word": "replica watch",
-            "score": 6.499
+            "score": 6.594
           },
           {
             "word": "anatrim",
-            "score": 6.4965
+            "score": 6.5117
+          },
+          {
+            "word": "replica watch",
+            "score": 6.4901
+          },
+          {
+            "word": "states dollars",
+            "score": 6.4669
           },
           {
             "word": "per dose",
-            "score": 6.4161
-          },
-          {
-            "word": "patek",
-            "score": 6.4042
-          },
-          {
-            "word": "premiere number",
-            "score": 6.3388
+            "score": 6.3646
           },
           {
             "word": "health personal",
-            "score": 6.2909
-          },
-          {
-            "word": "patek philippe",
-            "score": 6.2862
+            "score": 6.3525
           },
           {
             "word": "ffffc0",
-            "score": 6.2741
+            "score": 6.303
           },
           {
             "word": "cialis urladdr",
-            "score": 6.2599
+            "score": 6.2096
           },
           {
             "word": "soft tabs",
-            "score": 6.256
+            "score": 6.1796
           },
           {
             "word": "professional currency",
-            "score": 6.2028
+            "score": 6.1713
+          },
+          {
+            "word": "rolex replica",
+            "score": 6.1608
+          },
+          {
+            "word": "iwc",
+            "score": 6.1483
           }
         ],
         "ham_keywords": [
           {
             "word": "dmdx",
-            "score": 7.3199
-          },
-          {
-            "word": "posting guide",
-            "score": 7.1638
+            "score": 7.3235
           },
           {
             "word": "reproducible",
-            "score": 7.1626
+            "score": 7.1564
+          },
+          {
+            "word": "posting guide",
+            "score": 7.1554
           },
           {
             "word": "read posting",
-            "score": 7.1584
+            "score": 7.1516
           },
           {
             "word": "guide urladdr",
-            "score": 7.1566
-          },
-          {
-            "word": "provide commented",
-            "score": 7.1551
+            "score": 7.1502
           },
           {
             "word": "commented minimal",
-            "score": 7.155
+            "score": 7.148
           },
           {
             "word": "minimal self",
-            "score": 7.155
+            "score": 7.148
+          },
+          {
+            "word": "provide commented",
+            "score": 7.148
           },
           {
             "word": "reproducible code",
-            "score": 7.1545
+            "score": 7.1475
           },
           {
             "word": "contained reproducible",
-            "score": 7.1541
+            "score": 7.1475
           },
           {
             "word": "python dev",
-            "score": 6.9532
+            "score": 6.9398
           },
           {
             "word": "handyboard",
-            "score": 6.8875
+            "score": 6.9039
           },
           {
             "word": "subject dmdx",
-            "score": 6.828
-          },
-          {
-            "word": "re python",
-            "score": 6.7854
+            "score": 6.834
           },
           {
             "word": "python number",
-            "score": 6.7831
+            "score": 6.7879
+          },
+          {
+            "word": "re python",
+            "score": 6.7787
           },
           {
             "word": "samba number",
-            "score": 6.732
+            "score": 6.7471
           },
           {
             "word": "branches samba",
-            "score": 6.5389
+            "score": 6.5601
           },
           {
             "word": "handy board",
-            "score": 6.4976
+            "score": 6.5015
           },
           {
             "word": "perl number",
-            "score": 6.4829
+            "score": 6.4689
           },
           {
             "word": "svn",
-            "score": 6.3929
+            "score": 6.4021
           }
         ]
       },
-      "decision_threshold": 0.858117,
+      "decision_threshold": 0.886119,
       "at_threshold_0_5": {
-        "precision_spam": 0.9738,
-        "recall_spam": 0.9549,
-        "false_positives": 284
+        "precision_spam": 0.9685,
+        "recall_spam": 0.9526,
+        "false_positives": 346
       },
       "by_source": {
         "ceas_08": {
           "test_rows": 4151,
-          "false_positives": 22,
-          "false_negatives": 117,
+          "false_positives": 17,
+          "false_negatives": 141,
           "ham_rows": 2376,
           "spam_rows": 1775
         },
         "email": {
-          "test_rows": 674,
+          "test_rows": 670,
           "false_positives": 0,
-          "false_negatives": 17,
-          "ham_rows": 519,
-          "spam_rows": 155
+          "false_negatives": 18,
+          "ham_rows": 514,
+          "spam_rows": 156
         },
         "enron": {
-          "test_rows": 4140,
+          "test_rows": 4146,
           "false_positives": 2,
-          "false_negatives": 187,
-          "ham_rows": 1867,
-          "spam_rows": 2273
+          "false_negatives": 245,
+          "ham_rows": 1872,
+          "spam_rows": 2274
+        },
+        "indian": {
+          "test_rows": 235,
+          "false_positives": 15,
+          "false_negatives": 31,
+          "ham_rows": 115,
+          "spam_rows": 120
         },
         "ling": {
           "test_rows": 570,
           "false_positives": 0,
-          "false_negatives": 25,
+          "false_negatives": 27,
           "ham_rows": 479,
           "spam_rows": 91
         },
         "modern_ham": {
           "test_rows": 28,
-          "false_positives": 1,
+          "false_positives": 0,
           "false_negatives": 0,
           "ham_rows": 28,
           "spam_rows": 0
@@ -293,7 +301,7 @@
         "nazario": {
           "test_rows": 304,
           "false_positives": 0,
-          "false_negatives": 55,
+          "false_negatives": 54,
           "ham_rows": 0,
           "spam_rows": 304
         },
@@ -306,290 +314,297 @@
         },
         "sms": {
           "test_rows": 1018,
-          "false_positives": 19,
-          "false_negatives": 42,
+          "false_positives": 14,
+          "false_negatives": 35,
           "ham_rows": 896,
           "spam_rows": 122
         },
         "spamassasin": {
-          "test_rows": 1145,
+          "test_rows": 1144,
           "false_positives": 3,
-          "false_negatives": 32,
+          "false_negatives": 24,
           "ham_rows": 816,
-          "spam_rows": 329
+          "spam_rows": 328
         },
         "trec_05": {
-          "test_rows": 4522,
-          "false_positives": 10,
-          "false_negatives": 368,
-          "ham_rows": 2194,
-          "spam_rows": 2328
+          "test_rows": 4520,
+          "false_positives": 12,
+          "false_negatives": 380,
+          "ham_rows": 2193,
+          "spam_rows": 2327
         },
         "trec_06": {
           "test_rows": 3133,
           "false_positives": 6,
-          "false_negatives": 114,
+          "false_negatives": 116,
           "ham_rows": 2385,
           "spam_rows": 748
         },
         "trec_07": {
-          "test_rows": 4617,
-          "false_positives": 11,
-          "false_negatives": 225,
-          "ham_rows": 2335,
+          "test_rows": 4618,
+          "false_positives": 10,
+          "false_negatives": 259,
+          "ham_rows": 2336,
           "spam_rows": 2282
         }
       },
       "near_duplicate_audit": {
         "cosine_threshold": 0.9,
-        "test_rows_with_near_duplicate_in_train": 943,
-        "share_of_test": 0.1572,
-        "novel_test_rows": 5057,
-        "novel_accuracy": 0.9464,
-        "novel_precision_spam": 0.9857,
-        "novel_recall_spam": 0.8798,
-        "novel_f1_spam": 0.9298,
+        "test_rows_with_near_duplicate_in_train": 1007,
+        "share_of_test": 0.1678,
+        "novel_test_rows": 4993,
+        "novel_accuracy": 0.9397,
+        "novel_precision_spam": 0.987,
+        "novel_recall_spam": 0.8628,
+        "novel_f1_spam": 0.9207,
         "sampled_test_rows": 6000
       }
     },
     "svm": {
       "display_name": "Support Vector Machine (Linear)",
-      "accuracy": 0.9693,
-      "precision_spam": 0.9952,
-      "recall_spam": 0.9352,
-      "f1_spam": 0.9643,
-      "roc_auc": 0.998,
+      "accuracy": 0.9686,
+      "precision_spam": 0.9931,
+      "recall_spam": 0.9358,
+      "f1_spam": 0.9636,
+      "roc_auc": 0.9978,
       "confusion_matrix": {
-        "true_negative": 13845,
-        "false_positive": 50,
-        "false_negative": 716,
-        "true_positive": 10338
+        "true_negative": 13937,
+        "false_positive": 73,
+        "false_negative": 717,
+        "true_positive": 10457
       },
       "classification_report": {
         "ham": {
-          "precision": 0.950827553052675,
-          "recall": 0.9964015833033465,
-          "f1-score": 0.9730812482429013,
-          "support": 13895.0
+          "precision": 0.9510713798280332,
+          "recall": 0.9947894361170593,
+          "f1-score": 0.9724392966787608,
+          "support": 14010.0
         },
         "spam": {
-          "precision": 0.9951867539468617,
-          "recall": 0.9352270671250226,
-          "f1-score": 0.9642757205484563,
-          "support": 11054.0
+          "precision": 0.9930674264007597,
+          "recall": 0.935833184177555,
+          "f1-score": 0.9636011795060818,
+          "support": 11174.0
         },
-        "accuracy": 0.969297366627921,
+        "accuracy": 0.968630876747141,
         "macro avg": {
-          "precision": 0.9730071534997684,
-          "recall": 0.9658143252141845,
-          "f1-score": 0.9686784843956788,
-          "support": 24949.0
+          "precision": 0.9720694031143965,
+          "recall": 0.9653113101473072,
+          "f1-score": 0.9680202380924213,
+          "support": 25184.0
         },
         "weighted avg": {
-          "precision": 0.9704815113950671,
-          "recall": 0.969297366627921,
-          "f1-score": 0.9691798372390777,
-          "support": 24949.0
+          "precision": 0.969704790898699,
+          "recall": 0.968630876747141,
+          "f1-score": 0.9685178735018424,
+          "support": 25184.0
         }
       },
       "top_features": {
         "spam_keywords": [
           {
             "word": "subject",
-            "score": 7.4121
-          },
-          {
-            "word": "urladdr",
-            "score": 3.0938
+            "score": 4.997
           },
           {
             "word": "click",
-            "score": 2.9774
-          },
-          {
-            "word": "hi urladdr",
-            "score": 2.243
-          },
-          {
-            "word": "http",
-            "score": 2.2247
-          },
-          {
-            "word": "meds",
-            "score": 2.058
-          },
-          {
-            "word": "huge",
-            "score": 1.9882
-          },
-          {
-            "word": "life",
-            "score": 1.8825
-          },
-          {
-            "word": "cialis",
-            "score": 1.8464
-          },
-          {
-            "word": "goodbye",
-            "score": 1.8361
-          },
-          {
-            "word": "viagra",
-            "score": 1.787
-          },
-          {
-            "word": "remove",
-            "score": 1.7763
+            "score": 3.2754
           },
           {
             "word": "ra",
-            "score": 1.767
+            "score": 2.3653
           },
           {
-            "word": "adf",
-            "score": 1.761
+            "word": "http",
+            "score": 2.3302
           },
           {
-            "word": "pills",
-            "score": 1.7508
+            "word": "urladdr",
+            "score": 2.0961
           },
           {
-            "word": "mrs",
-            "score": 1.6902
+            "word": "hi urladdr",
+            "score": 2.0019
           },
           {
-            "word": "quality",
-            "score": 1.6617
+            "word": "cialis",
+            "score": 1.9621
           },
           {
-            "word": "account",
-            "score": 1.647
+            "word": "meds",
+            "score": 1.9482
+          },
+          {
+            "word": "life",
+            "score": 1.8362
+          },
+          {
+            "word": "call number",
+            "score": 1.7919
           },
           {
             "word": "subject get",
-            "score": 1.642
+            "score": 1.7875
           },
           {
-            "word": "offer",
-            "score": 1.6329
+            "word": "huge",
+            "score": 1.7505
+          },
+          {
+            "word": "pills",
+            "score": 1.7444
+          },
+          {
+            "word": "site",
+            "score": 1.6984
+          },
+          {
+            "word": "verify",
+            "score": 1.6891
+          },
+          {
+            "word": "age",
+            "score": 1.6853
+          },
+          {
+            "word": "goodbye",
+            "score": 1.674
+          },
+          {
+            "word": "girls",
+            "score": 1.6606
+          },
+          {
+            "word": "youre",
+            "score": 1.65
+          },
+          {
+            "word": "viagra",
+            "score": 1.6437
           }
         ],
         "ham_keywords": [
           {
             "word": "wrote",
-            "score": 4.0131
+            "score": 4.2711
           },
           {
             "word": "thanks",
-            "score": 3.8059
-          },
-          {
-            "word": "urladdr date",
-            "score": 2.4589
+            "score": 3.917
           },
           {
             "word": "university",
-            "score": 2.424
+            "score": 2.5782
           },
           {
-            "word": "louise",
-            "score": 2.1529
-          },
-          {
-            "word": "list",
-            "score": 2.0765
-          },
-          {
-            "word": "emailaddr urladdr",
-            "score": 1.9006
-          },
-          {
-            "word": "anyone",
-            "score": 1.8966
-          },
-          {
-            "word": "attached",
-            "score": 1.8538
-          },
-          {
-            "word": "dmdx",
-            "score": 1.8397
-          },
-          {
-            "word": "handyboard",
-            "score": 1.8291
-          },
-          {
-            "word": "opensuse",
-            "score": 1.7788
-          },
-          {
-            "word": "list emailaddr",
-            "score": 1.7466
-          },
-          {
-            "word": "following",
-            "score": 1.72
-          },
-          {
-            "word": "employees",
-            "score": 1.7164
-          },
-          {
-            "word": "gud",
-            "score": 1.6959
-          },
-          {
-            "word": "doc",
-            "score": 1.6857
-          },
-          {
-            "word": "number pm",
-            "score": 1.6606
+            "word": "urladdr date",
+            "score": 2.3452
           },
           {
             "word": "url urladdr",
-            "score": 1.6224
+            "score": 2.1487
           },
           {
-            "word": "mike",
-            "score": 1.622
+            "word": "louise",
+            "score": 2.0904
+          },
+          {
+            "word": "anyone",
+            "score": 1.9376
+          },
+          {
+            "word": "number pm",
+            "score": 1.9243
+          },
+          {
+            "word": "dmdx",
+            "score": 1.8766
+          },
+          {
+            "word": "employees",
+            "score": 1.8425
+          },
+          {
+            "word": "list",
+            "score": 1.8238
+          },
+          {
+            "word": "handyboard",
+            "score": 1.7886
+          },
+          {
+            "word": "forwarded",
+            "score": 1.7805
+          },
+          {
+            "word": "opensuse",
+            "score": 1.7467
+          },
+          {
+            "word": "list emailaddr",
+            "score": 1.7403
+          },
+          {
+            "word": "gas",
+            "score": 1.7401
+          },
+          {
+            "word": "attached",
+            "score": 1.7252
+          },
+          {
+            "word": "number fax",
+            "score": 1.7236
+          },
+          {
+            "word": "perl",
+            "score": 1.6322
+          },
+          {
+            "word": "ok",
+            "score": 1.606
           }
         ]
       },
-      "decision_threshold": 0.886888,
+      "decision_threshold": 0.872238,
       "at_threshold_0_5": {
-        "precision_spam": 0.98,
-        "recall_spam": 0.9809,
-        "false_positives": 221
+        "precision_spam": 0.9786,
+        "recall_spam": 0.9793,
+        "false_positives": 239
       },
       "by_source": {
         "ceas_08": {
           "test_rows": 4151,
-          "false_positives": 11,
-          "false_negatives": 38,
+          "false_positives": 14,
+          "false_negatives": 35,
           "ham_rows": 2376,
           "spam_rows": 1775
         },
         "email": {
-          "test_rows": 674,
+          "test_rows": 670,
           "false_positives": 1,
-          "false_negatives": 10,
-          "ham_rows": 519,
-          "spam_rows": 155
+          "false_negatives": 11,
+          "ham_rows": 514,
+          "spam_rows": 156
         },
         "enron": {
-          "test_rows": 4140,
-          "false_positives": 1,
-          "false_negatives": 134,
-          "ham_rows": 1867,
-          "spam_rows": 2273
+          "test_rows": 4146,
+          "false_positives": 4,
+          "false_negatives": 138,
+          "ham_rows": 1872,
+          "spam_rows": 2274
+        },
+        "indian": {
+          "test_rows": 235,
+          "false_positives": 3,
+          "false_negatives": 30,
+          "ham_rows": 115,
+          "spam_rows": 120
         },
         "ling": {
           "test_rows": 570,
-          "false_positives": 0,
-          "false_negatives": 11,
+          "false_positives": 1,
+          "false_negatives": 13,
           "ham_rows": 479,
           "spam_rows": 91
         },
@@ -603,62 +618,62 @@
         "nazario": {
           "test_rows": 304,
           "false_positives": 0,
-          "false_negatives": 38,
+          "false_negatives": 26,
           "ham_rows": 0,
           "spam_rows": 304
         },
         "nigerian_fraud": {
           "test_rows": 647,
           "false_positives": 0,
-          "false_negatives": 5,
+          "false_negatives": 4,
           "ham_rows": 0,
           "spam_rows": 647
         },
         "sms": {
           "test_rows": 1018,
-          "false_positives": 6,
-          "false_negatives": 32,
+          "false_positives": 11,
+          "false_negatives": 15,
           "ham_rows": 896,
           "spam_rows": 122
         },
         "spamassasin": {
-          "test_rows": 1145,
-          "false_positives": 3,
-          "false_negatives": 27,
+          "test_rows": 1144,
+          "false_positives": 4,
+          "false_negatives": 19,
           "ham_rows": 816,
-          "spam_rows": 329
+          "spam_rows": 328
         },
         "trec_05": {
-          "test_rows": 4522,
-          "false_positives": 19,
-          "false_negatives": 188,
-          "ham_rows": 2194,
-          "spam_rows": 2328
+          "test_rows": 4520,
+          "false_positives": 18,
+          "false_negatives": 177,
+          "ham_rows": 2193,
+          "spam_rows": 2327
         },
         "trec_06": {
           "test_rows": 3133,
-          "false_positives": 3,
-          "false_negatives": 59,
+          "false_positives": 10,
+          "false_negatives": 51,
           "ham_rows": 2385,
           "spam_rows": 748
         },
         "trec_07": {
-          "test_rows": 4617,
-          "false_positives": 6,
-          "false_negatives": 174,
-          "ham_rows": 2335,
+          "test_rows": 4618,
+          "false_positives": 7,
+          "false_negatives": 198,
+          "ham_rows": 2336,
           "spam_rows": 2282
         }
       },
       "near_duplicate_audit": {
         "cosine_threshold": 0.9,
-        "test_rows_with_near_duplicate_in_train": 943,
-        "share_of_test": 0.1572,
-        "novel_test_rows": 5057,
-        "novel_accuracy": 0.9646,
-        "novel_precision_spam": 0.9936,
-        "novel_recall_spam": 0.9181,
-        "novel_f1_spam": 0.9544,
+        "test_rows_with_near_duplicate_in_train": 1007,
+        "share_of_test": 0.1678,
+        "novel_test_rows": 4993,
+        "novel_accuracy": 0.9589,
+        "novel_precision_spam": 0.9872,
+        "novel_recall_spam": 0.9107,
+        "novel_f1_spam": 0.9474,
         "sampled_test_rows": 6000
       }
     }

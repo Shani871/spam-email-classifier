@@ -20,5 +20,12 @@
 
 	# Caddy sets X-Forwarded-For itself and discards any value sent by the client,
 	# which is what makes SPAMGUARD_TRUST_PROXY=1 safe for rate limiting.
-	reverse_proxy app:8501
+	# The phone page and its Android share target; everything else is the Streamlit app.
+	@mobile path /m /m/*
+	handle @mobile {
+		reverse_proxy mobile:8502
+	}
+	handle {
+		reverse_proxy app:8501
+	}
 }

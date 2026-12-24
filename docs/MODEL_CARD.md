@@ -1,12 +1,12 @@
 # Model card: spam text classifier
 
-Trained and evaluated on 18 November 2026 with `python src/train.py` (scikit-learn 1.9.1, Python 3.12). Numbers below are copied from that run's `models/metrics.json` and from `output/model_selection/report.json`.
+Trained and evaluated on 24 December 2026 with `python src/train.py` (scikit-learn 1.9.1, Python 3.12). Numbers below are copied from that run's `models/metrics.json`. Model selection (`output/model_selection/report.json`) was run on 18 November, before the Indian messages were added, and was not rerun.
 
 ## What the model is and is not
 
 A TF-IDF (word 1–2 grams) text classifier with two heads: a calibrated linear SVM (used by the app) and Multinomial Naive Bayes (shown for comparison). It answers "does this text look like spam or phishing seen in public corpora?". It is one input to the app's assessment, worth at most 45 of 100 risk points, and fewer when the person's mail provider has authenticated the sender (see "How the app uses the score").
 
-It is not a fraud detector, it is English only, and nearly all of its training data is from 1997–2008.
+It is not a fraud detector. Nearly all of its training data is English mail from 1997–2008; 1,175 synthetic Indian SMS and WhatsApp-style messages in English, Hindi and Hinglish were added on 24 December ([DATASET_INDIAN.md](DATASET_INDIAN.md)).
 
 ## Data
 
@@ -24,7 +24,8 @@ It is not a fraud detector, it is English only, and nearly all of its training d
 | Ling-Spam | 2,854 | ~2000 | |
 | Nazario phishing | 1,520 | 2016–2022 | Phishing only; the newest data |
 | Modern legitimate mail (written) | 140 | — | `dataset/ham_diverse.csv` |
-| **Total** | **124,742** | | 69,470 legitimate, 55,272 spam |
+| Indian messages (synthetic) | 1,175 | — | Ridham115 corpus (CC BY 4.0) and project-written rows; see [DATASET_INDIAN.md](DATASET_INDIAN.md) |
+| **Total** | **125,917** | | 70,049 legitimate, 55,868 spam |
 
 The public corpora come from "Phishing Email Curated Datasets" by Champa, Rabbi and Zibran (Zenodo record 8339691, CC BY 4.0). They are downloaded with `scripts/fetch_public_corpora.sh` into `dataset/external/` (git-ignored, about 450 MB, checksums in `SHA256SUMS`). The `Nazario_5` and `Nigerian_5` files are not used because their legitimate rows are copies from the other sets.
 
@@ -40,7 +41,7 @@ All deduplication happens before the train/test split.
 
 ## Model selection
 
-`scripts/model_selection.py` ran 3-fold cross-validation on the 99,793 training rows only (the test set was not used), over 9 settings: vocabulary size, `min_df`, whether number/currency/URL placeholder tokens are kept, and classifier.
+On 18 November, `scripts/model_selection.py` ran 3-fold cross-validation on the 99,793 training rows of that run only (the test set was not used), over 9 settings: vocabulary size, `min_df`, whether number/currency/URL placeholder tokens are kept, and classifier.
 
 | Setting | CV spam F1 | CV precision | CV recall |
 |---|---|---|---|
@@ -53,25 +54,33 @@ All deduplication happens before the train/test split.
 
 ## Decision threshold
 
-The goal is to flag only spam, so the threshold is not 0.5. It is set to the lowest value at which at most 0.5% of legitimate training mail would be called spam, using out-of-fold predictions on the training partition only. The SVM threshold is 0.887 and the Naive Bayes threshold is 0.858. Both are stored in `metrics.json` and read by `src/predict.py`.
+The goal is to flag only spam, so the threshold is not 0.5. It is set to the lowest value at which at most 0.5% of legitimate training mail would be called spam, using out-of-fold predictions on the training partition only. The SVM threshold is 0.872 and the Naive Bayes threshold is 0.886. Both are stored in `metrics.json` and read by `src/predict.py`.
 
 ## Held-out test results
 
-24,949 rows (20%), stratified by source and class.
+25,184 rows (20%), stratified by source and class.
 
 | Model | Accuracy | Spam precision | Spam recall | Spam F1 | ROC AUC | Legitimate mail flagged | Spam missed |
 |---|---|---|---|---|---|---|---|
-| Linear SVM, threshold 0.887 | 96.93% | 99.52% | 93.52% | 96.43% | 0.9980 | 50 of 13,895 (0.36%) | 716 of 11,054 |
-| Linear SVM at 0.5, for comparison | — | 98.00% | 98.09% | — | — | 221 (1.6%) | — |
-| Naive Bayes, threshold 0.858 | 94.95% | 99.26% | 89.27% | 94.00% | 0.9947 | 74 | 1,186 |
+| Linear SVM, threshold 0.872 | 96.86% | 99.31% | 93.58% | 96.36% | 0.9978 | 73 of 14,010 (0.52%) | 717 of 11,174 |
+| Naive Bayes, threshold 0.886 | 94.39% | 99.20% | 88.06% | 93.30% | 0.9947 | 79 | 1,334 |
 
-The higher threshold trades about 4.6 points of spam recall for 77% fewer false alarms.
+Compared with the 18 November model (which had no Indian messages), on a test split that is not identical:
 
-SVM errors on modern phishing (Nazario, 2016–2022): 38 of 304 missed (87.5% caught). By corpus, legitimate mail flagged ranges from 0 (Ling, modern written ham) to 19 of 2,194 (TREC 2005) and 6 of 896 (SMS).
+| Corpus | Legitimate flagged, before → now | Spam missed, before → now |
+|---|---|---|
+| SMS | 6 → 11 of 896 | 32 → 15 of 122 |
+| Nazario phishing (2016–2022) | — | 38 → 26 of 304 |
+| TREC 2006 | 3 → 10 of 2,385 | 59 → 51 of 748 |
+| TREC 2007 | 6 → 7 of 2,336 | 174 → 198 of 2,282 |
+| Indian (synthetic, new) | 3 of 115 | 30 of 120 |
+| All | 50 (0.36%) → 73 (0.52%) | 716 → 717 |
+
+It catches more SMS and modern phishing and flags more legitimate mail: 0.52% against 0.36%. The threshold aims at 0.5% on training data, so the old model was below its own target. Both results are within that aim, but more genuine mail is flagged than before.
 
 Leakage checks:
 - The vectorizer, classifiers and threshold are fitted on the training partition only.
-- 15.7% of a 6,000-row test sample has a training row with TF-IDF cosine similarity of 0.9 or more (templated campaigns). On the rest, SVM accuracy is 96.46% and spam F1 95.44%, close to the headline.
+- 16.8% of a 6,000-row test sample has a training row with TF-IDF cosine similarity of 0.9 or more (templated campaigns). On the rest, SVM accuracy is 95.89% and spam F1 94.74%, close to the headline.
 
 ## Test on real present-day email
 
@@ -95,13 +104,13 @@ The larger public dataset alone did not fix the complaint: old corpora associate
   - DMARC proves which domain sent a message, not that the mail is wanted: bulk senders and some spammers pass it too.
   - Headers in pasted text and uploaded `.eml` files are never treated as verified.
 
-Modern scam benchmark (29 written scenarios): all 14 scams are still flagged; legitimate messages given a warning fell from 3 to 2; none are High risk. The classifier alone now catches 7 of 14 scams (it was 10 of 14), because of the higher threshold; the rule checks catch the rest.
+Modern scam benchmark (29 written scenarios): all 14 scams are still flagged; 2 legitimate messages get a warning; none are High risk. The classifier alone catches 12 of 14 scams (7 of 14 before the Indian messages were added); the rule checks catch the rest.
 
 ## Known limits
 
 - Public corpora are old; present-day transactional mail is represented only by 140 written examples. Expect pasted bank alerts and receipts to still get "Needs verification" when there is no sender verification.
-- The 93-message inbox sample is small, from one person, and not fully independent of the tuning.
-- No non-English training data.
+- The 93-message inbox sample is small, from one person, not fully independent of the tuning, and was not rerun with the 24 December model.
+- Hindi and Hinglish training data is synthetic and small (863 rows); Hindi messages with no warning sign get "Unable to assess".
 - Model files are pickles tied to scikit-learn 1.9.1 (`requirements-lock.txt`) and are about 54 MB together.
 - Admin retraining from feedback refuses to run on a server without the public corpora, because the candidate would be trained on far less data.
 
@@ -109,6 +118,7 @@ Modern scam benchmark (29 written scenarios): all 14 scams are still flagged; le
 
 ```sh
 sh scripts/fetch_public_corpora.sh             # about 450 MB into dataset/external/
+sh scripts/fetch_indian_corpus.sh              # about 0.3 MB, pinned and checksummed
 .venv/bin/python scripts/model_selection.py    # about 8 minutes
 .venv/bin/python src/train.py                  # about 5 minutes
 ```

@@ -223,6 +223,38 @@ def load_external_corpora(max_rows_per_source_label: int = MAX_ROWS_PER_SOURCE_L
     return pd.concat(frames, ignore_index=True)
 
 
+INDIAN_WRITTEN_PATH = os.path.join(DATASET_DIR, "indian", "spamguard_written.csv")
+RIDHAM_PATH = os.path.join(DATASET_DIR, "external", "ridham115", "synthetic_audited.csv")
+INDIAN_LANGUAGES = ("en", "hi", "hinglish")
+
+
+def load_indian_messages() -> pd.DataFrame:
+    """Loads Indian SMS and WhatsApp-style messages as label/text/source rows (source "indian").
+
+    - dataset/indian/spamguard_written.csv: written for this project (docs/DATASET_INDIAN.md).
+    - dataset/external/ridham115/synthetic_audited.csv (scripts/fetch_indian_corpus.sh, CC BY 4.0):
+      English, Hindi and Hinglish rows only; labels as published after the audit.
+
+    Both are synthetic. data/indian_evaluation_set.json is never loaded here.
+    Missing files are skipped.
+    """
+    frames = []
+    if os.path.exists(INDIAN_WRITTEN_PATH):
+        written = pd.read_csv(INDIAN_WRITTEN_PATH)
+        written = written[written["label"].isin(["spam", "ham"])]
+        frames.append(written[["label", "text"]])
+        print(f"Loaded {len(written)} rows from {os.path.relpath(INDIAN_WRITTEN_PATH, DATASET_DIR)}")
+    if os.path.exists(RIDHAM_PATH):
+        ridham = pd.read_csv(RIDHAM_PATH)
+        ridham = ridham[ridham["language"].isin(INDIAN_LANGUAGES) & ridham["label"].isin(["scam", "safe"])]
+        frames.append(pd.DataFrame({"label": np.where(ridham["label"] == "scam", "spam", "ham"), "text": ridham["text"].astype(str)}))
+        print(f"Loaded {len(ridham)} rows from ridham115 ({(ridham['label'] == 'scam').sum()} scam)")
+    if not frames:
+        return pd.DataFrame(columns=["label", "text", "source"])
+    out = pd.concat(frames, ignore_index=True).dropna(subset=["text"])
+    return out.assign(source="indian")
+
+
 def load_and_preprocess_data(include_bow_reconstructions: bool = False, include_external: bool = True):
     """
     Loads and combines the labelled text in dataset/:
@@ -276,6 +308,9 @@ def load_and_preprocess_data(include_bow_reconstructions: bool = False, include_
         external = load_external_corpora()
         if len(external):
             dfs.append(external)
+        indian = load_indian_messages()
+        if len(indian):
+            dfs.append(indian)
 
     if not dfs:
         raise FileNotFoundError(f"No valid dataset found in {DATASET_DIR}.")

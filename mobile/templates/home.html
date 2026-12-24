@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ _("Is this message a scam?") }}</h1>
+<p class="lead">{{ _("Paste a WhatsApp, SMS or email message, or choose a screenshot. SpamGuard shows the warning signs and what to do next.") }}</p>
+
+{% if error %}<p class="alert" role="alert">{{ _(error, **(error_values or {})) }}</p>{% endif %}
+
+<form class="check" method="post" action="{{ prefix }}/check" enctype="multipart/form-data">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <label for="text">{{ _("Message") }}</label>
+  <textarea id="text" name="text" rows="7" maxlength="20000" placeholder="{{ _("Paste the whole message here, links included.") }}"></textarea>
+  <label class="file" for="image">{{ _("Or choose a screenshot") }}
+    <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+  </label>
+  <button type="submit" class="go">{{ _("Check message") }}</button>
+</form>
+
+<section class="tip" id="install">
+  <h2>{{ _("Check from WhatsApp in two taps") }}</h2>
+  <ol>
+    <li>{{ _("Add SpamGuard to your home screen from your browser's menu.") }}</li>
+    <li>{{ _("In WhatsApp or Messages, press and hold a message, tap Share, then choose SpamGuard.") }}</li>
+  </ol>
+  <button type="button" class="ghost" data-install hidden>{{ _("Add to home screen") }}</button>
+  <p class="small">{{ _("Sharing works on Android. On iPhone, copy the message and paste it here.") }}</p>
+</section>
+{% endblock %}

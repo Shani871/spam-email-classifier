@@ -11,6 +11,8 @@ import time
 # action -> (max events, window in seconds)
 LIMITS = {
     "check": (30, 60),
+    # Screenshot reading (OCR) on the phone page costs far more than a text check.
+    "image_check": (10, 60),
     "batch_check": (3, 300),
     "inbox_scan": (10, 60),
     "inbox_connect": (5, 300),

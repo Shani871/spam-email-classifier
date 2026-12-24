@@ -305,7 +305,7 @@ def get_language_limitations(language: str) -> List[str]:
         ]
     return [
         "Risk indicators do not establish authenticity. Absence of a warning does not prove safety.",
-        "The spam model was evaluated on an English benchmark, not all modern scam types.",
+        "The spam model was evaluated mostly on English benchmarks plus a small synthetic Indian set, not all modern scam types.",
         "Attachments are checked by metadata only; file contents are not scanned for malware."
     ]
 
@@ -377,3 +377,8 @@ EVIDENCE_LOCALIZATIONS.update({
                      "advice": "Court summons ya traffic challan sirf government portal (jaise echallan.parivahan.gov.in) par settle hote hain. Personal numbers par call na karein."},
     },
 })
+
+
+# Warning signs of current Indian scams (src/india_rules.py).
+from src.india_rules import LOCALIZATIONS as _INDIA_LOCALIZATIONS  # noqa: E402
+EVIDENCE_LOCALIZATIONS.update(_INDIA_LOCALIZATIONS)

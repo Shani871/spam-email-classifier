@@ -17,7 +17,7 @@ The application runs, its tests pass, and the main security gaps found in the au
 | Real mailbox scan | Confirmed by the owner on their own inbox after the labelling fix; not retested after the later changes |
 | Phone width (375 px) | No horizontal overflow on the Check page; other pages not inspected at this width |
 | Browser console | No errors on a clean load |
-| Model training | Retrained 18 November on 124,742 public messages; results in [MODEL_CARD.md](MODEL_CARD.md) |
+| Model training | Retrained 24 December on 125,917 messages, including 1,175 synthetic Indian messages; results in [MODEL_CARD.md](MODEL_CARD.md) |
 | False alarms on real present-day mail | 93-message sample from the owner's inbox, text only: "Needs verification" 14 → 12, High risk 0. Bank alerts with a provider-verified sender drop to "No strong warning"; the owner rescanned their inbox in the app on 18 November and confirmed normal mail is no longer flagged |
 | Tests on Linux with pinned requirements | Passed in GitHub Actions for commit `b596d72` (run 43684267809, `test` job) |
 | Docker image build and start | Passed in the same run (`container` job): image builds, container becomes healthy, the model classifies inside it, and start-up is refused with a weak cookie secret |
@@ -56,7 +56,7 @@ New tests in this round (`tests/test_production_hardening.py`, `tests/test_scam_
 
 | Item | Status |
 |---|---|
-| Production database, migrations, query and index tuning | Not applicable as built: the app has no database. File storage is kept and documented as single-node only. Replacing it is a separate project. |
+| Production database, migrations, query and index tuning | Done 18 November: PostgreSQL (SQLite for development) with Alembic migrations, indexes for the review queue and expiry, daily pg_dump backups. Rate limits are still in memory. |
 | Larger, more representative training data | Not done. Only the data in `dataset/` was used; no new corpus was downloaded. This is the main limit on model quality. |
 | API endpoint verification | There are no HTTP APIs beyond Streamlit's own; the health endpoint is the only one relied on. |
 | Role-based access control | Two roles exist (user, admin by verified email). Nothing finer was added. |
@@ -86,5 +86,6 @@ Open before public launch
 - [ ] Publish a privacy policy and terms
 - [ ] Encrypt the host volume and arrange off-host backup copies
 - [ ] Add an uptime monitor on `/_stcore/health`
+- [ ] Move rate limits to Redis before running more than one app container
 - [ ] Decide whether to add a present-day email corpus and retrain
 - [ ] Have someone other than the author review the scam rules and the security changes
