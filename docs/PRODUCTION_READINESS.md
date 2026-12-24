@@ -17,7 +17,7 @@ The application runs, its tests pass, and the main security gaps found in the au
 | Real mailbox scan | Confirmed by the owner on their own inbox after the labelling fix; not retested after the later changes |
 | Phone width (375 px) | No horizontal overflow on the Check page; other pages not inspected at this width |
 | Browser console | No errors on a clean load |
-| Model training | Retrained 18 November on 124,742 public messages; results in [MODEL_CARD.md](MODEL_CARD.md) |
+| Model training | Retrained 24 December on 125,917 messages, including 1,175 synthetic Indian messages; results in [MODEL_CARD.md](MODEL_CARD.md) |
 | False alarms on real present-day mail | 93-message sample from the owner's inbox, text only: "Needs verification" 14 → 12, High risk 0. Bank alerts with a provider-verified sender drop to "No strong warning"; the owner rescanned their inbox in the app on 18 November and confirmed normal mail is no longer flagged |
 | Tests on Linux with pinned requirements | Passed in GitHub Actions for commit `b596d72` (run 43684267809, `test` job) |
 | Docker image build and start | Passed in the same run (`container` job): image builds, container becomes healthy, the model classifies inside it, and start-up is refused with a weak cookie secret |
